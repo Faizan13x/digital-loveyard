@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Janvi Meowmick</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #1a1a2e, #0b0b12);
+        color: #eaeaea;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card {
+        width: 90%;
+        max-width: 540px;
+        padding: 2.6rem;
+        background: rgba(20, 20, 35, 0.9);
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 0 50px rgba(255, 120, 160, 0.12);
+        animation: fade 0.6s ease;
+        position: relative;
+      }
+
+      p {
+        font-size: 1rem;
+        line-height: 1.75;
+        min-height: 120px;
+      }
+
+      button {
+        background: transparent;
+        border: 1px solid #ff8fb1;
+        color: #ff8fb1;
+        padding: 0.6rem 1.5rem;
+        margin: 0.4rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.25s;
+        font-size: 0.9rem;
+      }
+
+      button:hover {
+        background: #ff8fb1;
+        color: #111;
+      }
+
+      .music-btn {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        font-size: 0.8rem;
+        opacity: 0.7;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      /* Final scene photo fade-in */
+      .final-photo {
+        width: 100%;
+        border-radius: 14px;
+        margin-top: 1.5rem;
+        opacity: 0;
+        animation: fadeIn 2s ease forwards;
+      }
+
+      /* Heartbeat glow */
+      .card {
+        animation: fade 0.6s ease, pulse 4s infinite;
+      }
+
+      /* Keyframes */
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 40px rgba(255, 120, 160, 0.15);
+        }
+        50% {
+          box-shadow: 0 0 70px rgba(255, 120, 160, 0.35);
+        }
+      }
+
+      /* Mobile polish */
+      @media (max-width: 480px) {
+        .card {
+          padding: 2rem 1.5rem;
+        }
+        p {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card" id="card">
+      <button class="music-btn" onclick="toggleMusic()">♫</button>
+    </div>
+
+    <audio id="bgm" loop>
+      <!-- replace with your own mp3 link -->
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      let finalSeen = false;
+      const story = {
+        start: {
+          text: "This isnt a story you read.\nIts one you choose, just like we chose each other. Hehe fun game right",
+          choices: [{ text: "Begin", next: "call_choice" }],
+        },
+
+        call_choice: {
+          text: "SO how did it Start?",
+          choices: [
+            { text: "when I texted YOU in january", next: "call_silence" },
+            { text: "when you texted ME in may", next: "call_comfort" },
+          ],
+        },
+
+        call_silence: {
+          text: "I never extected it to turn into smth real i was just goofing around but here we are!",
+          choices: [{ text: "Continue", next: "call_shared" }],
+        },
+
+        call_comfort: {
+          text: "The moment i received a text from you i was SHOCKED.\nLike something that didn’t feel right but still felt right for all the reasons.",
+          choices: [{ text: "Continue", next: "call_continued" }],
+        },
+
+        call_shared: {
+          text: "We didnt talk for that long.\nBut it stayed.\nIt became the beginning of something neither of us rushed, yet neither of us ignored.",
+          choices: [{ text: "Continue", next: "proposal_choice" }],
+        },
+
+        call_continued: {
+          text: 'We talked and talked like we are childhood friends and it was so real and your "we should kiss" were smth else for my heart',
+          choices: [{ text: "Continue", next: "proposal_choice" }],
+        },
+
+        proposal_choice: {
+          text: "What was I feeling that day?\nThe day i asked you out",
+          choices: [
+            { text: "Fear", next: "proposal_fear" },
+            { text: "Certainty", next: "proposal_certainty" },
+          ],
+        },
+
+        proposal_fear: {
+          text: "I was scared bhai\nfat rhi thi meri bhai like what if you said no, mai sacchi mai mar jata bhai ",
+          choices: [{ text: "Continue", next: "proposal_shared" }],
+        },
+
+        proposal_certainty: {
+          text: "I already knew tho\nyou loved me and i loved you, we just had to vocalize it",
+          choices: [{ text: "Continue", next: "proposal_shared" }],
+        },
+
+        proposal_shared: {
+          text: 'When I asked you it was it no way a professional one, like why tf would i say "as friends" like bro am i retarded\nBut it was honest(not the friend part, i really love you bro)\nAnd when you said yes, i felt like i won in life, i didnt count my wins but soon they became uncountable lol',
+          choices: [{ text: "Continue", next: "final" }],
+        },
+
+        final: {
+          text: "No matter which way this story is told,\n\
+        it always ends the same. ME AND YOU BEING TOGETHER HELL YEAH\n\n\
+        Janvi,\n\
+        every path led me to you\n\
+        And every time we choose each other!\n\n\
+        ",
+          choices: [],
+        },
+      };
+
+      const card = document.getElementById("card");
+      const audio = document.getElementById("bgm");
+      let musicOn = false;
+
+      function toggleMusic() {
+        if (musicOn) audio.pause();
+        else audio.play();
+        musicOn = !musicOn;
+      }
+
+      function typeText(element, text, i = 0) {
+        if (i < text.length) {
+          element.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+          setTimeout(() => typeText(element, text, i + 1), 25);
+        }
+      }
+
+      function render(scene) {
+        if (scene === story.final && finalSeen) return;
+        if (scene === story.final) finalSeen = true;
+        card.innerHTML = `<button class="music-btn" onclick="toggleMusic()">♫</button>`;
+        const p = document.createElement("p");
+        card.appendChild(p);
+        typeText(p, scene.text);
+        if (scene === story.final) {
+          setTimeout(() => {
+            const img = document.createElement("img");
+            img.src = "her-photo.jpg.png";
+            img.className = "final-photo";
+            card.appendChild(img);
+          }, scene.text.length * 25 + 300);
+        }
+
+        scene.choices.forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.textContent = choice.text;
+          btn.disabled = true;
+          setTimeout(() => (btn.disabled = false), scene.text.length * 25);
+          btn.onclick = () => render(story[choice.next]);
+          card.appendChild(btn);
+        });
+      }
+
+      render(story.start);
+    </script>
+  </body>
+</html>
